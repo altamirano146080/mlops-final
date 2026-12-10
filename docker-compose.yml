@@ -1,0 +1,51 @@
+services:
+  api:
+    build: .
+    command: ["uvicorn", "mlops_final.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      MODEL_PATH: /app/models/model.json
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  gui:
+    build: .
+    command:
+      [
+        "streamlit",
+        "run",
+        "src/mlops_final/gui.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+      ]
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

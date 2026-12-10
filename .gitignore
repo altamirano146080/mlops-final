@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated training and tracking artifacts
+/models/
+/mlflow.db
+/mlruns/
+/mlartifacts/
+/uv.lock
