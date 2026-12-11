@@ -26,7 +26,7 @@ PREDICTIONS = Counter(
 )
 LATENCY = Histogram("api_request_latency_seconds", "Prediction request latency")
 MEAN_PROBABILITY = Gauge(
-    "mean_predicted_probability", "Running mean probability of malignancy"
+    "mean_predicted_probability", "Running mean probability of significant earthquake"
 )
 _probability_sum = 0.0
 _probability_count = 0
@@ -54,7 +54,7 @@ def create_app(model_path=None, artifact_loader=load_artifacts):
         app.state.model, app.state.threshold = artifact_loader(model_path)
         yield
 
-    app = FastAPI(title="Breast Cancer Risk API", lifespan=lifespan)
+    app = FastAPI(title="Earthquake Significance API", lifespan=lifespan)
 
     @app.get("/health")
     def health():

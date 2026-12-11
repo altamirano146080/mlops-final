@@ -115,7 +115,7 @@
   ],
   "refresh": "15s",
   "schemaVersion": 39,
-  "title": "Breast Cancer Model Monitoring",
-  "uid": "breast-cancer-monitoring",
+  "title": "Earthquake Model Monitoring",
+  "uid": "earthquake-monitoring",
   "version": 1
 }

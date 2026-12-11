@@ -162,7 +162,7 @@ def train():
         model.save_model(str(model_path))
         metadata = {
             "threshold": threshold,
-            "positive_class": "malignant",
+            "positive_class": "significant",
             "features": list(FEATURE_COLUMNS),
         }
         metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
