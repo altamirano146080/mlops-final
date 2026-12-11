@@ -21,6 +21,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5.4.1
         with:
           version: 0.6.15
+          python-version: "3.12"
       - name: Install dependencies
         run: uv sync --group train --group test
       - name: Run tests
