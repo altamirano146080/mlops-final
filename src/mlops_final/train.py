@@ -19,7 +19,7 @@ from xgboost import XGBClassifier
 
 from mlops_final.features import FEATURE_COLUMNS, load_dataset
 
-MODEL_NAME = "earthquake-xgboost"
+MODEL_NAME = os.environ.get("MLFLOW_MODEL_NAME", "earthquake-xgboost")
 RANDOM_STATE = 42
 
 
@@ -128,7 +128,7 @@ def train():
     with mlflow.start_run(run_name="optuna-study"):
         mlflow.log_params(
             {
-                "dataset": "Wisconsin Diagnostic Breast Cancer",
+                "dataset": "USGS Earthquake Catalog (mag >= 5.0)",
                 "positive_class": "significant",
                 "validation": "stratified 3-fold CV; stratified holdout threshold/test",
                 "optimization_metric": "average_precision",
@@ -174,6 +174,7 @@ def train():
             model,
             name="model",
             registered_model_name=MODEL_NAME,
+            input_example=test_features[:5],
             await_registration_for=300,
         )
         client = MlflowClient()
