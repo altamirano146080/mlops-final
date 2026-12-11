@@ -1,4 +1,4 @@
-"""Tune, evaluate, track, and serialize the breast-cancer classifier."""
+"""Tune, evaluate, track, and serialize the earthquake classifier."""
 
 import json
 import os
@@ -19,7 +19,7 @@ from xgboost import XGBClassifier
 
 from mlops_final.features import FEATURE_COLUMNS, load_dataset
 
-MODEL_NAME = "breast-cancer-xgboost"
+MODEL_NAME = "earthquake-xgboost"
 RANDOM_STATE = 42
 
 
@@ -69,7 +69,7 @@ def _plot_importance(model, features, targets, output_path):
 def train():
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db")
     mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment(os.environ.get("MLFLOW_EXPERIMENT_NAME", "breast-cancer"))
+    mlflow.set_experiment(os.environ.get("MLFLOW_EXPERIMENT_NAME", "earthquake-classification"))
     optuna.logging.set_verbosity(optuna.logging.WARNING)
 
     features, targets = load_dataset()
@@ -129,7 +129,7 @@ def train():
         mlflow.log_params(
             {
                 "dataset": "Wisconsin Diagnostic Breast Cancer",
-                "positive_class": "malignant",
+                "positive_class": "significant",
                 "validation": "stratified 3-fold CV; stratified holdout threshold/test",
                 "optimization_metric": "average_precision",
                 "threshold_metric": "f1",

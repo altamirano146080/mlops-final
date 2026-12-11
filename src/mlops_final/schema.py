@@ -8,14 +8,13 @@ from mlops_final.features import INPUT_FIELDS
 class PredictionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
-    mean_radius: float = Field(ge=0)
-    mean_texture: float = Field(ge=0)
-    mean_perimeter: float = Field(ge=0)
-    mean_area: float = Field(ge=0)
-    mean_smoothness: float = Field(ge=0)
-    mean_concavity: float = Field(ge=0)
-    mean_concave_points: float = Field(ge=0)
-    worst_radius: float = Field(ge=0)
+    latitude: float = Field(ge=-90.0, le=90.0)
+    longitude: float = Field(ge=-180.0, le=180.0)
+    depth: float = Field(ge=0.0)
+    nst: float = Field(ge=0.0)
+    gap: float = Field(ge=0.0, le=360.0)
+    dmin: float = Field(ge=0.0)
+    rms: float = Field(ge=0.0)
 
     def as_model_row(self):
         return [[getattr(self, field) for field in INPUT_FIELDS]]
@@ -24,5 +23,5 @@ class PredictionRequest(BaseModel):
 class PredictionResponse(BaseModel):
     prediction: int
     label: str
-    probability_malignant: float
+    probability_significant: float
     threshold: float

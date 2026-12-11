@@ -71,7 +71,7 @@ def create_app(model_path=None, artifact_loader=load_artifacts):
             )
             threshold = app.state.threshold
             prediction = int(probability >= threshold)
-            label = "malignant" if prediction else "benign"
+            label = "significant" if prediction else "minor"
             PREDICTIONS.labels(class_name=label).inc()
             with _probability_lock:
                 _probability_sum += probability
@@ -80,7 +80,7 @@ def create_app(model_path=None, artifact_loader=load_artifacts):
             return PredictionResponse(
                 prediction=prediction,
                 label=label,
-                probability_malignant=probability,
+                probability_significant=probability,
                 threshold=threshold,
             )
         except Exception as exc:

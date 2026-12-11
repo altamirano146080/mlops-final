@@ -17,7 +17,7 @@ class FakeModel:
 def test_dataset_has_selected_features_and_imbalanced_target():
     features, targets = load_dataset()
 
-    assert features.shape == (569, len(INPUT_FIELDS))
+    assert features.shape == (4710, len(INPUT_FIELDS))
     assert set(targets) == {0, 1}
     assert targets.mean() < 0.5
 
@@ -39,12 +39,12 @@ def test_api_predicts_and_exposes_prometheus_metrics():
     assert response.status_code == 200
     assert response.json() == {
         "prediction": 1,
-        "label": "malignant",
-        "probability_malignant": 0.9,
+        "label": "significant",
+        "probability_significant": 0.9,
         "threshold": 0.5,
     }
     assert metrics.status_code == 200
-    assert "predictions_total{class_name=\"malignant\"} 1.0" in metrics.text
+    assert "predictions_total{class_name=\"significant\"} 1.0" in metrics.text
     assert "mean_predicted_probability 0.9" in metrics.text
     assert "api_request_latency_seconds_count 1.0" in metrics.text
 
@@ -52,7 +52,7 @@ def test_api_predicts_and_exposes_prometheus_metrics():
 def test_api_rejects_negative_measurements():
     app = create_app(artifact_loader=lambda _: (FakeModel(), 0.5))
     request_data = {field: 1.0 for field in INPUT_FIELDS}
-    request_data["mean_radius"] = -1
+    request_data["depth"] = -1
 
     with TestClient(app) as client:
         response = client.post("/predict", json=request_data)
@@ -62,7 +62,7 @@ def test_api_rejects_negative_measurements():
 
 def test_schema_rejects_non_finite_measurements():
     request_data = {field: 1.0 for field in INPUT_FIELDS}
-    request_data["mean_radius"] = float("nan")
+    request_data["depth"] = float("nan")
 
     with pytest.raises(ValidationError):
         PredictionRequest(**request_data)

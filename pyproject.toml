@@ -9,8 +9,10 @@ description = "Automated imbalanced binary classification project"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.115.12",
+    "folium>=0.19.0",
     "prometheus-client==0.21.1",
     "streamlit==1.44.1",
+    "streamlit-folium>=0.24.0",
     "uvicorn==0.34.0",
     "xgboost==2.1.4",
 ]
