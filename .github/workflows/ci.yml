@@ -31,7 +31,7 @@ jobs:
       - name: Build container image
         env:
           IMAGE: ghcr.io/${{ github.repository }}:${{ github.sha }}
-        run: docker build --tag "$IMAGE" .
+        run: docker build --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" --tag "$IMAGE" .
       - name: Publish container image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
