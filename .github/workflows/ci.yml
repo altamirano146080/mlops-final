@@ -41,6 +41,13 @@ jobs:
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GH_USERNAME" --password-stdin
           docker push "$IMAGE"
+      - name: Deploy backend to Modal
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DOCKER_IMAGE: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: uv run modal deploy modal_app.py
       - name: Clean local MLflow tracking files
         if: always()
         run: rm -rf mlflow.db mlruns mlartifacts uv.lock
