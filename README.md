@@ -1,3 +1,5 @@
+[![Automated ML project](https://github.com/altamirano146080/mlops-final/actions/workflows/ci.yml/badge.svg)](https://github.com/altamirano146080/mlops-final/actions/workflows/ci.yml)
+
 # Automated ML project
 
 This repository implements an end-to-end imbalanced binary classification project using the USGS Earthquake Catalog (`data/earthquakes.csv`, 4,710 complete events). Earthquakes with magnitude `>= 5.0` are treated as the positive `significant` class (about 7.5% of examples). Seven numeric seismic/geographic features are used (`latitude`, `longitude`, `depth`, `nst`, `gap`, `dmin`, `rms`), with an interactive map in the Streamlit GUI to select coordinates.
