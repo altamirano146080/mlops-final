@@ -42,6 +42,12 @@ def _choose_threshold(targets, probabilities):
     return float(thresholds[int(f1_scores.argmax())])
 
 
+def _configure_tracking(tracking_uri):
+    mlflow.set_tracking_uri(tracking_uri)
+    if tracking_uri == "databricks":
+        mlflow.set_registry_uri("databricks")
+
+
 def _plot_importance(model, features, targets, output_path):
     importance = permutation_importance(
         model,
@@ -68,7 +74,7 @@ def _plot_importance(model, features, targets, output_path):
 
 def train():
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db")
-    mlflow.set_tracking_uri(tracking_uri)
+    _configure_tracking(tracking_uri)
     mlflow.set_experiment(os.environ.get("MLFLOW_EXPERIMENT_NAME", "earthquake-classification"))
     optuna.logging.set_verbosity(optuna.logging.WARNING)
 

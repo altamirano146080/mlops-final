@@ -5,7 +5,7 @@ from pydantic import ValidationError
 from mlops_final.api import create_app
 from mlops_final.features import INPUT_FIELDS, load_dataset
 from mlops_final.schema import PredictionRequest
-from mlops_final.train import _choose_threshold
+from mlops_final.train import _choose_threshold, _configure_tracking
 
 
 class FakeModel:
@@ -26,6 +26,22 @@ def test_threshold_selection_uses_f1():
     threshold = _choose_threshold([0, 0, 1, 1], [0.1, 0.4, 0.6, 0.9])
 
     assert 0.4 <= threshold <= 0.6
+
+
+def test_databricks_tracking_uses_legacy_model_registry(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        "mlops_final.train.mlflow.set_tracking_uri",
+        lambda uri: calls.append(("tracking", uri)),
+    )
+    monkeypatch.setattr(
+        "mlops_final.train.mlflow.set_registry_uri",
+        lambda uri: calls.append(("registry", uri)),
+    )
+
+    _configure_tracking("databricks")
+
+    assert calls == [("tracking", "databricks"), ("registry", "databricks")]
 
 
 def test_api_predicts_and_exposes_prometheus_metrics():
