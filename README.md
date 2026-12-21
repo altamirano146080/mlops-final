@@ -18,7 +18,7 @@ uv run pytest
 uv run python -m mlops_final.train
 ```
 
-By default, local MLflow tracking uses `sqlite:///mlflow.db`. To share runs and registered models through Databricks, set `MLFLOW_TRACKING_URI=databricks`, `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, and `MLFLOW_EXPERIMENT_NAME` (e.g., `/Users/<your-email>/mlops-final`) in the environment before training. `MODEL_DIR` and `OPTUNA_TRIALS` are optional environment settings. The training script defaults to 20 Optuna trials; use a larger count for a final experiment.
+By default, local MLflow tracking uses `sqlite:///mlflow.db`. To share runs and registered models through Databricks, set `MLFLOW_TRACKING_URI=databricks`, `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, and `MLFLOW_EXPERIMENT_NAME` (e.g., `/Users/<your-email>/mlops-final`) in the environment before training. Databricks tracking uses the legacy Workspace Model Registry for the default short model name; Unity Catalog requires a three-part model name. `MODEL_DIR` and `OPTUNA_TRIALS` are optional environment settings. The training script defaults to 20 Optuna trials; use a larger count for a final experiment.
 
 Training creates `models/model.json`, `models/model_metadata.json`, and `models/permutation_importance.png`. The model uses XGBoost's JSON serialization; inference reads the chosen threshold from the metadata sidecar. Training dependencies (MLflow, Optuna, scikit-learn, and Matplotlib) are isolated in the `train` dependency group and aren't installed in the serving image.
 
