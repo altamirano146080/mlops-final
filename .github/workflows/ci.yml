@@ -14,7 +14,10 @@ jobs:
   test-train-build:
     runs-on: ubuntu-latest
     env:
-      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+      MLFLOW_TRACKING_URI: databricks
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      MLFLOW_EXPERIMENT_NAME: ${{ secrets.MLFLOW_EXPERIMENT_NAME }}
       OPTUNA_TRIALS: "2"
     steps:
       - uses: actions/checkout@v4.2.2

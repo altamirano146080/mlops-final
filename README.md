@@ -18,7 +18,7 @@ uv run pytest
 uv run python -m mlops_final.train
 ```
 
-By default, local MLflow tracking uses `sqlite:///mlflow.db`. To share runs and registered models through DagsHub, set `MLFLOW_TRACKING_URI`, `MLFLOW_TRACKING_USERNAME`, and `MLFLOW_TRACKING_PASSWORD` in the environment before training. `MLFLOW_EXPERIMENT_NAME`, `MODEL_DIR`, and `OPTUNA_TRIALS` are optional environment settings. The training script defaults to 20 Optuna trials; use a larger count for a final experiment.
+By default, local MLflow tracking uses `sqlite:///mlflow.db`. To share runs and registered models through Databricks, set `MLFLOW_TRACKING_URI=databricks`, `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, and `MLFLOW_EXPERIMENT_NAME` (e.g., `/Users/<your-email>/mlops-final`) in the environment before training. `MODEL_DIR` and `OPTUNA_TRIALS` are optional environment settings. The training script defaults to 20 Optuna trials; use a larger count for a final experiment.
 
 Training creates `models/model.json`, `models/model_metadata.json`, and `models/permutation_importance.png`. The model uses XGBoost's JSON serialization; inference reads the chosen threshold from the metadata sidecar. Training dependencies (MLflow, Optuna, scikit-learn, and Matplotlib) are isolated in the `train` dependency group and aren't installed in the serving image.
 
@@ -39,4 +39,4 @@ The API loads model and threshold once during application startup. `GET /metrics
 
 ## CI/CD
 
-The GitHub Actions workflow installs dependencies, runs tests, trains and serializes the model, builds the Docker image, and publishes it to GitHub Container Registry on pushes to `main`. Training and image build happen in the same job so the generated model is included in the image. CI uses a temporary SQLite MLflow store and removes it at the end of the job. The Compose stack is the deployment configuration for a Docker host; publishing the image does not provision an external host.
+The GitHub Actions workflow installs dependencies, runs tests, trains and serializes the model (logging to Databricks via repository secrets), builds the Docker image, and publishes it to GitHub Container Registry on pushes to `main`. Training and image build happen in the same job so the generated model is included in the image. The Compose stack is the deployment configuration for a Docker host; publishing the image does not provision an external host.
